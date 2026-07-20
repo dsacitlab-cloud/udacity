@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HASANATH TIMBER HOUSE</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-panel: #161616;
+            --gold: #D4AF37;
+            --gold-hover: #F3E5AB;
+            --text-light: #f1f1f1;
+            --text-muted: #aaaaaa;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--bg-panel);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 20px 0;
+            border-right: 1px solid #333;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .logo-container {
+            text-align: center;
+            padding: 0 15px 20px;
+            border-bottom: 1px solid #333;
+            margin-bottom: 15px;
+        }
+
+        .logo-container h2 {
+            color: var(--gold);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .nav-links li a i {
+            margin-right: 12px;
+            color: var(--gold);
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            background-color: #222;
+            color: var(--gold-hover);
+            border-left: 4px solid var(--gold);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero */
+        .hero {
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1920&q=80') center/cover;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            animation: pulseLogo 3s infinite alternate;
+        }
+
+        @keyframes pulseLogo {
+            from { transform: scale(1); text-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
+            to { transform: scale(1.03); text-shadow: 0 0 20px rgba(212, 175, 55, 0.7); }
+        }
+
+        .btn {
+            padding: 10px 25px;
+            background-color: var(--gold);
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background-color: var(--gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Products Grid */
+        .section-title {
+            color: var(--gold);
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #222;
+            padding-bottom: 8px;
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .cat-btn {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--gold);
+            padding: 6px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--bg-panel);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid #2a2a2a;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-price {
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 8px 0 12px 0;
+        }
+
+        /* Cart Panel */
+        #cart-panel {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: var(--bg-panel);
+            border-left: 2px solid var(--gold);
+            transition: 0.4s;
+            z-index: 200;
+            padding: 20px;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+        }
+
+        #cart-panel.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #202020;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .cart-total {
+            font-size: 1.3rem;
+            color: var(--gold);
+            text-align: right;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        /* Forms & Containers */
+        .form-container {
+            background: var(--bg-panel);
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid #2a2a2a;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--gold);
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            background: #1e1e1e;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 4px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .contact-details {
+            background: #1e1e1e;
+            padding: 25px;
+            border-radius: 6px;
+            border-left: 4px solid var(--gold);
+        }
+        
+        .contact-details p { margin-bottom: 12px; font-size: 1.05rem; }
+        .contact-details i { color: var(--gold); width: 25px; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #2a2a2a;
+            font-size: 0.95rem;
+        }
+        th { color: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <i class="fa-solid fa-tree" style="color: var(--gold); font-size: 1.8rem; margin-bottom: 6px;"></i>
+            <h2>HASANATH<br>TIMBER HOUSE</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a onclick="navigate('home')" class="active" id="nav-home"><i class="fa-solid fa-home"></i> Home</a></li>
+            <li><a onclick="navigate('products')" id="nav-products"><i class="fa-solid fa-couch"></i> Products</a></li>
+            <li><a onclick="navigate('search')" id="nav-search"><i class="fa-solid fa-search"></i> Search</a></li>
+            <li><a onclick="toggleCart()"><i class="fa-solid fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</a></li>
+            <li><a onclick="navigate('gallery')" id="nav-gallery"><i class="fa-solid fa-images"></i> Gallery</a></li>
+            <li><a onclick="navigate('booking')" id="nav-booking"><i class="fa-solid fa-calendar-check"></i> Booking</a></li>
+            <li><a onclick="navigate('contact')" id="nav-contact"><i class="fa-solid fa-address-book"></i> Contact Us</a></li>
+            <li><a onclick="navigate('login')" id="nav-login"><i class="fa-solid fa-user"></i> Login / Register</a></li>
+            <li><a onclick="navigate('admin')" id="nav-admin" style="display:none;"><i class="fa-solid fa-lock"></i> Admin Panel</a></li>
+        </ul>
+    </aside>
+
+    <!-- Slide-out Cart Panel -->
+    <div id="cart-panel">
+        <div class="cart-header">
+            <h3 style="color: var(--gold);">Your Cart</h3>
+            <button class="btn" style="padding: 4px 10px; font-size: 0.85rem;" onclick="toggleCart()"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-total">Total: RS <span id="cart-total-price">0</span></div>
+        <button class="btn" style="width: 100%;" onclick="navigate('payment'); toggleCart();">Proceed to Checkout</button>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        
+        <!-- HOME SECTION -->
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>HASANATH TIMBER HOUSE</h1>
+                <p style="font-size: 1.15rem; margin-bottom: 25px; color: #ddd;">Premium Wooden Furniture for Your Dream Home</p>
+                <button class="btn" onclick="navigate('products')">Explore Collection</button>
+            </div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section id="products">
+            <h2 class="section-title">Our Products</h2>
+            <div class="category-filter">
+                <button class="cat-btn active" onclick="filterProducts('All')">All</button>
+                <button class="cat-btn" onclick="filterProducts('Sofa')">Sofa</button>
+                <button class="cat-btn" onclick="filterProducts('Bed')">Bed</button>
+                <button class="cat-btn" onclick="filterProducts('Table')">Table</button>
+                <button class="cat-btn" onclick="filterProducts('Chair')">Chair</button>
+                <button class="cat-btn" onclick="filterProducts('Window')">Window</button>
+            </div>
+            <div class="products-grid" id="products-container"></div>
+        </section>
+
+        <!-- SEARCH SECTION -->
+        <section id="search">
+            <h2 class="section-title">Search Furniture</h2>
+            <div class="form-container" style="max-width: 100%; margin-bottom: 20px;">
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="searchInput" placeholder="Search by name or category..." onkeyup="searchProducts()" style="flex:1; padding: 12px; background:#1e1e1e; border:1px solid var(--gold); color:white; border-radius:4px;">
+                    <button class="btn" onclick="alert('Voice search simulated: Type to filter items instantly.')"><i class="fa-solid fa-microphone"></i></button>
+                </div>
+            </div>
+            <div class="products-grid" id="search-results"></div>
+        </section>
+
+        <!-- GALLERY SECTION -->
+        <section id="gallery">
+            <h2 class="section-title">Showroom Gallery</h2>
+            <div class="products-grid">
+                <img src="https://images.unsplash.com/photo-1540574163026-643ea20d25b5?w=500" class="product-img" style="border-radius:6px;">
+                <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500" class="product-img" style="border-radius:6px;">
+                <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=500" class="product-img" style="border-radius:6px;">
+            </div>
+        </section>
+
+        <!-- BOOKING SECTION -->
+        <section id="booking">
+            <h2 class="section-title">Book an Appointment</h2>
+            <div class="form-container">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="bookName" placeholder="Enter Full Name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="bookPhone" placeholder="07XXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date & Time</label>
+                    <input type="datetime-local" id="bookDateTime">
+                </div>
+                <button class="btn" onclick="handleBooking()">Confirm Booking</button>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <h2 class="section-title">Contact Information</h2>
+            <div class="form-container">
+                <div class="contact-details">
+                    <p><i class="fa-solid fa-user-tie"></i> <strong>Owner:</strong> Mohammed Sameem</p>
+                    <p><i class="fa-solid fa-phone"></i> <strong>Phone / WhatsApp:</strong> 078 709 2509</p>
+                    <p><i class="fa-solid fa-map-marker-alt"></i> <strong>Address:</strong> Valaichennai Main Street</p>
+                    <p><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> askar2010@gmail.com</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOGIN / REGISTER SECTION -->
+        <section id="login">
+            <h2 class="section-title">Login / Admin Access</h2>
+            <div class="form-container">
+                <p style="margin-bottom: 20px; color: var(--gold); font-size: 0.9rem;">Admin Login: admin@hasanath.com / admin123</p>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="Email Address">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPass" placeholder="Password">
+                </div>
+                <button class="btn" onclick="handleLogin()">Login</button>
+            </div>
+        </section>
+
+        <!-- PAYMENT SECTION -->
+        <section id="payment">
+            <h2 class="section-title">Secure Checkout</h2>
+            <div class="form-container">
+                <h3 style="color:var(--gold); margin-bottom: 20px;">Amount to Pay: RS <span id="checkout-total">0</span></h3>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="orderName" placeholder="Name">
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <textarea rows="3" id="orderAddress" placeholder="Full Address"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="orderPaymentMethod">
+                        <option>Cash on Delivery</option>
+                        <option>Bank Transfer</option>
+                        <option>Credit/Debit Card</option>
+                    </select>
+                </div>
+                <button class="btn" style="width: 100%;" onclick="placeOrder()">Place Order</button>
+            </div>
+        </section>
+
+        <!-- ADMIN PANEL SECTION -->
+        <section id="admin">
+            <h2 class="section-title">Admin Dashboard</h2>
+            <div class="form-container" style="max-width: 100%; margin-bottom: 30px;">
+                <h3 style="color: var(--gold); margin-bottom: 15px;">Add New Product</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group"><label>Product Name</label><input type="text" id="newProdName"></div>
+                    <div class="form-group"><label>Category</label>
+                        <select id="newProdCat">
+                            <option>Sofa</option><option>Bed</option><option>Table</option><option>Chair</option><option>Window</option><option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Price (RS)</label><input type="number" id="newProdPrice"></div>
+                    <div class="form-group"><label>Image URL</label><input type="text" id="newProdImg" placeholder="https://..."></div>
+                </div>
+                <button class="btn" onclick="addNewProduct()">Add Product</button>
+            </div>
+
+            <div class="form-container" style="max-width: 100%;">
+                <h3 style="color: var(--gold); margin-bottom: 15px;">Customer Orders</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer Name</th>
+                            <th>Amount (RS)</th>
+                            <th>Method</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Initial Products Default Data
+        const defaultProducts = [
+            { id: 1, name: 'Royal Teak Sofa Set', category: 'Sofa', price: 185000, img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500' },
+            { id: 2, name: 'Modern Fabric Sofa', category: 'Sofa', price: 95000, img: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=500' },
+            { id: 3, name: 'Mahogany King Bed', category: 'Bed', price: 120000, img: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500' },
+            { id: 4, name: 'Classic Wooden Bed', category: 'Bed', price: 85000, img: 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=500' },
+            { id: 5, name: 'Luxury Dining Table', category: 'Table', price: 150000, img: 'https://images.unsplash.com/photo-1615873968403-89e068629265?w=500' },
+            { id: 6, name: 'Office Desk', category: 'Table', price: 45000, img: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=500' },
+            { id: 7, name: 'Ergonomic Chair', category: 'Chair', price: 25000, img: 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500' },
+            { id: 8, name: 'Teak Wood Window Frame', category: 'Window', price: 35000, img: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=500' }
+        ];
+
+        // Local Storage Initialization
+        let products = JSON.parse(localStorage.getItem('hasanath_products')) || defaultProducts;
+        let cart = JSON.parse(localStorage.getItem('hasanath_cart')) || [];
+        let orders = JSON.parse(localStorage.getItem('hasanath_orders')) || [];
+        let isAdmin = false;
+
+        function saveData() {
+            localStorage.setItem('hasanath_products', JSON.stringify(products));
+            localStorage.setItem('hasanath_cart', JSON.stringify(cart));
+            localStorage.setItem('hasanath_orders', JSON.stringify(orders));
+        }
+
+        // Navigation
+        function navigate(sectionId) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            const activeNav = document.getElementById('nav-' + sectionId);
+            if(activeNav) activeNav.classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // Render Products
+        function renderProducts(filter = 'All') {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+            
+            const filtered = filter === 'All' ? products : products.filter(p => p.category === filter);
+            
+            if(filtered.length === 0) {
+                container.innerHTML = '<p style="color:var(--text-muted);">No products found in this category.</p>';
+                return;
+            }
+
+            filtered.forEach(p => {
+                container.innerHTML += `
+                    <div class="product-card">
+                        <img src="${p.img}" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500'">
+                        <div class="product-info">
+                            <h3>${p.name}</h3>
+                            <p class="product-price">RS ${Number(p.price).toLocaleString()}</p>
+                            <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProducts(cat);
+        }
+
+        // Cart Actions
+        function toggleCart() {
+            document.getElementById('cart-panel').classList.toggle('open');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            saveData();
+            updateCartUI();
+            alert(product.name + " added to cart!");
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveData();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                total += Number(item.price);
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <h4 style="font-size: 0.95rem;">${item.name}</h4>
+                            <span style="color:var(--gold)">RS ${Number(item.price).toLocaleString()}</span>
+                        </div>
+                        <button class="btn" style="padding: 4px 8px; background: #a00; color: white;" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('cart-count').innerText = cart.length;
+            document.getElementById('cart-total-price').innerText = total.toLocaleString();
+            document.getElementById('checkout-total').innerText = total.toLocaleString();
+        }
+
+        // Search Implementation
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const container = document.getElementById('search-results');
+            container.innerHTML = '';
+            
+            if(query.length < 1) return;
+
+            const results = products.filter(p => p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query));
+            
+            results.forEach(p => {
+                container.innerHTML += `
+                    <div class="product-card">
+                        <img src="${p.img}" class="product-img">
+                        <div class="product-info">
+                            <h3>${p.name}</h3>
+                            <p class="product-price">RS ${Number(p.price).toLocaleString()}</p>
+                            <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Booking
+        function handleBooking() {
+            const name = document.getElementById('bookName').value;
+            const phone = document.getElementById('bookPhone').value;
+            if(!name || !phone) {
+                alert('Please fill in all booking details.');
+                return;
+            }
+            alert('Appointment booked successfully! We will contact you soon.');
+            navigate('home');
+        }
+
+        // Login & Admin
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const pass = document.getElementById('loginPass').value;
+
+            if(email === 'admin@hasanath.com' && pass === 'admin123') {
+                isAdmin = true;
+                alert('Admin Login Successful!');
+                document.getElementById('nav-admin').style.display = 'block';
+                renderAdminOrders();
+                navigate('admin');
+            } else {
+                alert('Customer Logged In Successfully');
+                navigate('home');
+            }
+        }
+
+        // Place Order
+        function placeOrder() {
+            if(cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+            const name = document.getElementById('orderName').value || 'Guest Customer';
+            const method = document.getElementById('orderPaymentMethod').value;
+            let total = cart.reduce((sum, item) => sum + Number(item.price), 0);
+
+            const newOrder = {
+                id: '#ORD-' + Math.floor(100 + Math.random() * 900),
+                name: name,
+                amount: total,
+                method: method
+            };
+
+            orders.push(newOrder);
+            saveData();
+            
+            alert("Order placed successfully! Invoice generated.");
+            cart = [];
+            saveData();
+            updateCartUI();
+            navigate('home');
+        }
+
+        // Admin Actions
+        function addNewProduct() {
+            const name = document.getElementById('newProdName').value;
+            const category = document.getElementById('newProdCat').value;
+            const price = document.getElementById('newProdPrice').value;
+            const img = document.getElementById('newProdImg').value || 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500';
+
+            if(!name || !price) {
+                alert('Please enter product name and price.');
+                return;
+            }
+
+            const newP = {
+                id: products.length > 0 ? products[products.length - 1].id + 1 : 1,
+                name: name,
+                category: category,
+                price: Number(price),
+                img: img
+            };
+
+            products.push(newP);
+            saveData();
+            renderProducts();
+            alert('Product added successfully!');
+            document.getElementById('newProdName').value = '';
+            document.getElementById('newProdPrice').value = '';
+            document.getElementById('newProdImg').value = '';
+        }
+
+        function renderAdminOrders() {
+            const tbody = document.getElementById('admin-orders');
+            tbody.innerHTML = '';
+            
+            if(orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted);">No orders found.</td></tr>';
+                return;
+            }
+
+            orders.forEach((o, index) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${o.id}</td>
+                        <td>${o.name}</td>
+                        <td>RS ${Number(o.amount).toLocaleString()}</td>
+                        <td>${o.method}</td>
+                        <td><button class="btn" style="padding: 4px 8px; font-size: 0.8rem; background: #0aa; color:#000;" onclick="removeOrder(${index})">Complete</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        function removeOrder(index) {
+            orders.splice(index, 1);
+            saveData();
+            renderAdminOrders();
+            alert('Order marked as completed.');
+        }
+
+        // Init on Load
+        window.onload = () => {
+            renderProducts();
+            updateCartUI();
+        };
+    </script>
+</body>
+</html>
